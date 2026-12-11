@@ -1,0 +1,28 @@
+{
+  "title": "Renovación Más que Polleras 2026",
+  "brief": "Tres direcciones nuevas para el sitio de alquiler de polleras, atavío, maquillaje y presentaciones folklóricas en Panamá: elegir qué alquilar, cómo cotizar y dónde ver los bailes.",
+  "feature": "odd/tasks/renovacion-preprod.md",
+  "artboards": [
+    {
+      "file": "01-artesania-editorial.html",
+      "title": "Artesanía editorial",
+      "tradeoff": "Elegante y memorable, con un índice tipográfico de piezas; más lento de escanear para precios.",
+      "width": 1440,
+      "height": 2500
+    },
+    {
+      "file": "02-catalogo-visual.html",
+      "title": "Catálogo visual",
+      "tradeoff": "El camino más corto para elegir y cotizar, con filtros reales y barra de selección; menos fuerza narrativa.",
+      "width": 1440,
+      "height": 2400
+    },
+    {
+      "file": "03-experiencia-cinematica.html",
+      "title": "Experiencia cinemática",
+      "tradeoff": "El mayor impacto emocional en móvil, con historia y panel flotante de cotización; la página más pesada de las tres.",
+      "width": 1440,
+      "height": 3900
+    }
+  ]
+}

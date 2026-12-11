@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Más que Polleras — dirección 01, artesanía editorial</title>
+<!--
+  Dirección 01 · «artesanía editorial»
+  Tradeoff: elegante y memorable; más lento de escanear para precios que la dirección 02.
+  Tokens de design/system.md. Sin recursos remotos: las tipografías reales (Playfair Display,
+  Spline Sans) se sustituyen aquí por pilas del sistema con el mismo carácter.
+-->
+<style>
+  :root{
+    --gold:#F2E3C6; --cream:#FFF8E7; --ivory:#FAF8F2; --olive:#4A554C;
+    --bg-dark:#4F6352; --card-dark:#3B4A3D; --darkest:#29332A;
+    --ink:#29332A; --ink-soft:#4A554C;
+    --serif:ui-serif,Georgia,Cambria,"Times New Roman",serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --rule:1px solid rgba(41,51,42,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--darkest);color:var(--cream);padding:12px 18px;z-index:20}
+  .skip:focus{left:16px;top:16px}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;margin:0}
+  .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px}
+  .gold-text{background:linear-gradient(90deg,#F2E3C6,#FFF8E7,#F2E3C6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cream)}
+
+  /* ---------- masthead ---------- */
+  .masthead{border-bottom:var(--rule)}
+  .masthead .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-top:26px;padding-bottom:18px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .seal{width:44px;height:44px;flex:0 0 44px}
+  .brand-name{font-family:var(--serif);font-size:21px;letter-spacing:.01em}
+  .brand-name span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.03em}
+  nav a{text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+  nav a:hover,nav a:focus-visible{border-bottom-color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 46px;border-bottom:var(--rule)}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+  .kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .kicker span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+  .kicker i{display:block;width:56px;height:1px;background:var(--ink-soft)}
+  h1{font-size:88px;line-height:.95;max-width:15ch}
+  h1 em{font-style:italic}
+  .lede{font-size:18px;color:var(--ink-soft);max-width:44ch;margin:26px 0 0}
+  .hero-aside{border-left:1px solid rgba(41,51,42,.18);padding-left:26px}
+  .hero-aside p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+  .hero-aside dl{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+  .hero-aside dt{color:var(--ink-soft)}
+  .hero-aside dd{margin:0;font-weight:600}
+  .actions{display:flex;align-items:center;gap:18px;margin-top:34px;flex-wrap:wrap}
+  .btn{font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.02em;border-radius:9999px;padding:15px 30px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-primary{background:var(--darkest);color:var(--cream)}
+  .btn-primary:hover{background:#1d241e}
+  .btn-secondary{background:transparent;color:var(--darkest);border-color:rgba(41,51,42,.35)}
+  .btn-secondary:hover{border-color:var(--darkest)}
+  .fineprint{font-size:12px;color:var(--ink-soft);margin:0}
+
+  /* ---------- índice tipográfico ---------- */
+  .index{padding:56px 0 30px}
+  .index-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:baseline;margin-bottom:26px}
+  h2{font-size:36px;line-height:1.1}
+  .index-head p{margin:0;font-size:14px;color:var(--ink-soft);max-width:52ch}
+  .entries{list-style:none;margin:0;padding:0;border-top:var(--rule)}
+  .entry{display:grid;grid-template-columns:56px 1.5fr 1fr 130px 150px;gap:18px;align-items:baseline;padding:20px 0;border-bottom:var(--rule)}
+  .entry .num{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--ink-soft)}
+  .entry .name{font-family:var(--serif);font-size:24px;line-height:1.15}
+  .entry .desc{font-size:13.5px;color:var(--ink-soft);margin:0}
+  .entry .price{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .entry .price small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+  .entry .ask{text-align:right;font-size:12.5px;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid var(--ink-soft);padding-bottom:2px}
+
+  /* ---------- banda oscura: presentaciones ---------- */
+  .shows{background:var(--bg-dark);color:var(--cream);padding:60px 0;margin-top:34px;position:relative;overflow:hidden}
+  .shows::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(120px 120px at 12% 18%,rgba(242,227,198,.16),transparent 70%),
+      radial-gradient(220px 220px at 88% 82%,rgba(242,227,198,.12),transparent 72%);
+      pointer-events:none}
+  .shows .wrap{position:relative}
+  .shows-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;border-bottom:1px solid rgba(242,227,198,.28);padding-bottom:22px}
+  .shows h2{font-size:40px;max-width:18ch}
+  .shows .eyebrow{color:rgba(250,248,242,.65)}
+  .shows-head p{margin:0;font-size:13.5px;color:rgba(250,248,242,.72);max-width:30ch}
+  .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}
+  .date{border-top:1px solid rgba(242,227,198,.4);padding-top:16px}
+  .date time{display:block;font-family:var(--serif);font-size:30px;line-height:1}
+  .date .where{font-size:13px;color:rgba(250,248,242,.78);margin:10px 0 0}
+  .date .what{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:12px 0 0}
+  .shows .btn-primary{background:var(--gold);color:var(--darkest);margin-top:38px}
+  .shows .btn-primary:hover{background:var(--cream)}
+
+  /* ---------- cómo reservar ---------- */
+  .how{padding:62px 0 26px}
+  .how-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+  .how h2{font-size:34px;max-width:16ch}
+  .how p{font-size:14.5px;color:var(--ink-soft);margin:18px 0 0;max-width:42ch}
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+  ol.steps li{counter-increment:s;border-top:var(--rule);padding:18px 0;display:grid;grid-template-columns:44px 1fr;gap:16px}
+  ol.steps li:last-child{border-bottom:var(--rule)}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:18px;color:var(--ink-soft)}
+  ol.steps b{font-family:var(--sans);font-size:14px;display:block;margin-bottom:4px}
+  ol.steps span{font-size:13.5px;color:var(--ink-soft)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--darkest);color:rgba(250,248,242,.82);padding:48px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+  .foot-grid h3{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;font-weight:600}
+  .foot-grid p,.foot-grid li{font-size:13.5px;margin:0 0 8px;list-style:none}
+  .foot-grid ul{padding:0;margin:0}
+  .foot-grid a{text-decoration:none;border-bottom:1px solid rgba(250,248,242,.28);padding-bottom:1px}
+  .foot-grid a:hover{border-bottom-color:var(--cream)}
+  .foot-note{border-top:1px solid rgba(250,248,242,.16);margin-top:34px;padding-top:18px;font-size:12px;color:rgba(250,248,242,.55);display:flex;justify-content:space-between;gap:20px}
+  footer :focus-visible{outline-color:var(--cream)}
+
+  @media (max-width:1000px){
+    .hero-grid,.index-head,.how-grid,.foot-grid{grid-template-columns:1fr;gap:30px}
+    h1{font-size:58px}
+    .entry{grid-template-columns:40px 1fr 110px;row-gap:8px}
+    .entry .desc{grid-column:2/4}
+    .entry .ask{grid-column:2/4;text-align:left}
+    .dates{grid-template-columns:1fr}
+    .hero-aside{border-left:0;border-top:1px solid rgba(41,51,42,.18);padding-left:0;padding-top:22px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogo">Saltar al índice de piezas</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Más que Polleras, inicio">
+      <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="#29332A" stroke-width="1"/>
+        <circle cx="24" cy="24" r="16" fill="none" stroke="#29332A" stroke-width=".6" stroke-dasharray="2 3"/>
+        <path d="M24 12c5 4 7 8 7 12s-2 8-7 12c-5-4-7-8-7-12s2-8 7-12z" fill="none" stroke="#29332A" stroke-width=".8"/>
+        <circle cx="24" cy="24" r="2.2" fill="#29332A"/>
+      </svg>
+      <span class="brand-name">Más que Polleras<span>Tradición panameña · desde 2009</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#catalogo">Piezas</a></li>
+        <li><a href="#atelier">Atavío</a></li>
+        <li><a href="#presentaciones">Presentaciones</a></li>
+        <li><a href="#reservar">Cómo reservar</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker"><i></i><span>Alquiler de polleras · Panamá</span></p>
+          <h1 id="hero-title">La pollera no se alquila: se <em>presta</em> con respeto.</h1>
+          <p class="lede">Gala santeña, montuna, veraguense y tireada, con atavío completo de tembleques,
+            peinetas y zarcillos. Ajuste en el taller, reserva mínima de quince días y devolución pactada
+            después del desfile.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#reservar">Reservar una pieza</a>
+            <a class="btn btn-secondary" href="#catalogo">Ver las nueve piezas</a>
+          </div>
+          <p class="fineprint" style="margin-top:22px">Atendemos reinas de carnaval, desfiles del 4 de noviembre y quinceaños.</p>
+        </div>
+        <aside class="hero-aside" aria-label="Datos de la casa">
+          <p>Alquiler de Pollera Panamá, atavío, maquillaje y bailes folklóricos: la tradición panameña
+            en un solo servicio.</p>
+          <dl>
+            <dt>Taller</dt><dd>Ciudad de Panamá</dd>
+            <dt>Reserva mínima</dt><dd>15 días</dd>
+            <dt>Desde</dt><dd>B/. 150.00 por evento</dd>
+            <dt>Devolución</dt><dd>72 h post evento</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="index" id="catalogo" aria-labelledby="index-title">
+    <div class="wrap">
+      <div class="index-head">
+        <div>
+          <p class="eyebrow">Índice de piezas</p>
+          <h2 id="index-title">Nueve maneras de vestir la tradición</h2>
+        </div>
+        <p>Cada pieza se entrega lavada, planchada y ajustada. El precio incluye el atavío completo;
+          el maquillaje y el peinado se cotizan aparte.</p>
+      </div>
+
+      <ol class="entries">
+        <li class="entry">
+          <span class="num">01</span>
+          <span class="name">Pollera de gala santeña</span>
+          <p class="desc">Falda de terciopelo bordada a mano, camisa de encaje y arandela de tul ilusión.</p>
+          <span class="price">B/. 320.00<small>por evento</small></span>
+          <a class="ask" href="#reservar">Consultar talla</a>
+        </li>
+        <li class="entry">
+          <span class="num">02</span>
+          <span class="name">Pollera montuna santeña</span>
+          <p class="desc">Falda floreada de zaraza, camisola blanca y delantal bordado en hilo dorado.</p>
+          <span class="price">B/. 210.00<small>por evento</small></span>
+          <a class="ask" href="#reservar">Consultar talla</a>
+        </li>
+        <li class="entry">
+          <span class="num">03</span>
+          <span class="name">Pollera veraguense sombreada</span>
+          <p class="desc">Sombreado de dos tonos, encajes angostos y peinetón de carey.</p>
+          <span class="price">B/. 265.00<small>por evento</small></span>
+          <a class="ask" href="#reservar">Consultar talla</a>
+        </li>
+        <li class="entry">
+          <span class="num">04</span>
+          <span class="name">Pollera tireada</span>
+          <p class="desc">Tiras de encaje sobre color entero, para bailes de tamborito en tarima.</p>
+          <span class="price">B/. 230.00<small>por evento</small></span>
+          <a class="ask" href="#reservar">Consultar talla</a>
+        </li>
+        <li class="entry">
+          <span class="num">05</span>
+          <span class="name">Pollera montuna de diario</span>
+          <p class="desc">Para ensayos, presentaciones escolares y cuadros de cumbia.</p>
+          <span class="price">B/. 150.00<small>por evento</small></span>
+          <a class="ask" href="#reservar">Consultar talla</a>
+        </li>
+        <li class="entry">
+          <span class="num">06</span>
+          <span class="name">Atavío de gala completo</span>
+          <p class="desc">Tembleques de perlas, peineta, zarcillos y rosario de oro, sin pollera.</p>
+          <span class="price">B/. 120.00<small>por juego</small></span>
+          <a class="ask" href="#reservar">Consultar disponibilidad</a>
+        </li>
+        <li class="entry">
+          <span class="num">07</span>
+          <span class="name">Maquillaje y peinado folklórico</span>
+          <p class="desc">Peinado de dos moños con pañuelo y maquillaje de tarima, en el taller o a domicilio.</p>
+          <span class="price">B/. 85.00<small>por persona</small></span>
+          <a class="ask" href="#reservar">Agendar prueba</a>
+        </li>
+        <li class="entry">
+          <span class="num">08</span>
+          <span class="name">Cuadro de baile</span>
+          <p class="desc">Pareja de bailarines para tamborito, cumbia o mejorana, 25 minutos de tarima.</p>
+          <span class="price">B/. 480.00<small>por presentación</small></span>
+          <a class="ask" href="#reservar">Ver fechas libres</a>
+        </li>
+        <li class="entry">
+          <span class="num">09</span>
+          <span class="name">Paquete reina de carnaval</span>
+          <p class="desc">Pollera de gala, atavío, peinado, maquillaje y acompañamiento el día del desfile.</p>
+          <span class="price">B/. 690.00<small>por evento</small></span>
+          <a class="ask" href="#reservar">Solicitar propuesta</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="shows" id="presentaciones" aria-labelledby="shows-title">
+    <div class="wrap">
+      <div class="shows-head">
+        <div>
+          <p class="eyebrow">En tarima</p>
+          <h2 id="shows-title">Dónde vernos bailar</h2>
+        </div>
+        <p>Entradas en puerta. Si querés que llevemos el cuadro a tu evento, escribinos con un mes de anticipación.</p>
+      </div>
+      <div class="dates">
+        <div class="date">
+          <time datetime="2027-01-09">09 ENE</time>
+          <p class="where">Plaza Catedral, Casco Antiguo</p>
+          <p class="what">Tamborito · 7:30 pm</p>
+        </div>
+        <div class="date">
+          <time datetime="2027-02-13">13 FEB</time>
+          <p class="where">Parque de Las Tablas, Los Santos</p>
+          <p class="what">Cumbia y mejorana · 8:00 pm</p>
+        </div>
+        <div class="date">
+          <time datetime="2027-04-17">17 ABR</time>
+          <p class="where">Atrio de San Felipe, Portobelo</p>
+          <p class="what">Cuadro de gala · 6:00 pm</p>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="#contacto">Reservar el cuadro para mi evento</a>
+    </div>
+  </section>
+
+  <section class="how" id="reservar" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="how-grid">
+        <div id="atelier">
+          <p class="eyebrow">Cómo reservar</p>
+          <h2 id="how-title">Tres pasos, quince días y una prueba de ajuste</h2>
+          <p>La pollera se entrega armada y se devuelve armada. Ajustamos cintura y ruedo en el taller sin
+            tocar los bordados; si la pieza no cierra, ofrecemos la talla siguiente sin costo.</p>
+        </div>
+        <ol class="steps">
+          <li><span><b>Elegí la pieza</b><span>Revisá el índice y escribinos con la fecha del evento, la talla aproximada y si necesitás atavío.</span></span></li>
+          <li><span><b>Confirmá con el depósito</b><span>Reservamos con el 30 % del total. El saldo se paga al retirar, con contrato firmado.</span></span></li>
+          <li><span><b>Probá el ajuste</b><span>Una prueba en el taller la semana anterior y devolución dentro de las 72 horas posteriores.</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Más que Polleras</h3>
+        <p>Alquiler de polleras, atavío, maquillaje y presentaciones folklóricas en Panamá.</p>
+        <p>Ciudad de Panamá · atiende de lunes a sábado, 9:00 a 18:00.</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="tel:+50769816062">+507 6981-6062</a></li>
+          <li><a href="mailto:info@tradicionpanama.com">info@tradicionpanama.com</a></li>
+          <li>Cotizaciones por WhatsApp</li>
+        </ul>
+      </div>
+      <div>
+        <h3>En esta página</h3>
+        <ul>
+          <li><a href="#catalogo">Índice de piezas</a></li>
+          <li><a href="#presentaciones">Presentaciones</a></li>
+          <li><a href="#reservar">Cómo reservar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 Más que Polleras · Tradición Panamá</span>
+      <span>Tipografías del sistema en este tablero: Playfair Display y Spline Sans en producción.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
