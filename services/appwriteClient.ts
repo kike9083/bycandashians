@@ -17,6 +17,22 @@ export type { Models };
 
 export type AppSession = Models.User<Models.Preferences> | null;
 
+/**
+ * Sólo una cuenta con el label `admin` administra el sitio. El label se asigna
+ * desde el servidor; nada que el usuario pueda escribir en su propio perfil cuenta.
+ * Ojo: esto es la capa de presentación. La autorización real vive en los permisos
+ * de las collections de Appwrite (rol `label:admin`, nunca `users` ni `any`).
+ */
+export const ADMIN_ROLE = 'admin';
+
+export const isAdmin = (user: AppSession): boolean => {
+  if (!user) return false;
+  // Sólo el label, que asigna el servidor. Las preferencias de cuenta las
+  // escribe el propio usuario (account.updatePrefs): nunca autorizan nada.
+  const labels = (user as unknown as { labels?: string[] }).labels ?? [];
+  return labels.includes(ADMIN_ROLE);
+};
+
 export const getSession = async (): Promise<AppSession> => {
   try {
     return await account.get();

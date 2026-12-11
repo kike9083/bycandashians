@@ -1,5 +1,28 @@
 :80 {
 	root * /srv
+	encode zstd gzip
+
+	header {
+		# Clickjacking: nadie puede embeber el sitio ni el login de admin
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-site"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+		# Sólo se permite cargar código propio. Ajustar si aparece un dominio nuevo
+		# (fuentes, Appwrite, proxy de imágenes) en lugar de relajar a *.
+		Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://varios-appwrite-techpadah.fjueze.easypanel.host https://images.weserv.nl https://images.unsplash.com https://www.transparenttextures.com; connect-src 'self' https://varios-appwrite-techpadah.fjueze.easypanel.host https://images.unsplash.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
+
+		-Server
+	}
+
 	try_files {path} /index.html
 	file_server
+
+	# El HTML nunca se cachea: así un deploy se ve al instante.
+	@html path / /index.html
+	header @html Cache-Control "no-cache, must-revalidate"
 }

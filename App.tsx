@@ -15,7 +15,7 @@ import { History } from './components/History';
 import { CRM } from './components/CRM';
 import { OfferLanding } from './components/OfferLanding';
 import { OfferLandingEvent } from './components/OfferLandingEvent';
-import { getSession, type AppSession } from './services/appwriteClient';
+import { getSession, isAdmin, type AppSession } from './services/appwriteClient';
 
 const App: React.FC = () => {
   const [activeView, setActiveView] = useState<View>(View.HOME);
@@ -25,8 +25,12 @@ const App: React.FC = () => {
   const refreshSession = async () => {
     const user = await getSession();
     setSession(user);
-    setIsEditMode(!!user);
+    // Editar es un privilegio de administración, no de cualquier sesión iniciada.
+    setIsEditMode(isAdmin(user));
   };
+
+  const canEdit = isAdmin(session);
+  const toggleEditMode = () => setIsEditMode(canEdit ? !isEditMode : false);
 
   // Handle Authentication Session
   useEffect(() => {
@@ -107,14 +111,14 @@ const App: React.FC = () => {
         )}
 
         {activeView === View.CRM && (
-          <CRM />
+          canEdit ? <CRM /> : <AdminLogin setView={setActiveView} onLogin={refreshSession} />
         )}
       </>
     );
   };
 
   if (activeView === View.HOME) {
-    return <LandingPage setView={setActiveView} session={session} isEditMode={isEditMode} toggleEditMode={() => setIsEditMode(!isEditMode)} onLogout={refreshSession} />;
+    return <LandingPage setView={setActiveView} session={session} isEditMode={isEditMode} toggleEditMode={toggleEditMode} onLogout={refreshSession} />;
   }
 
   if (activeView === View.OFFER_LANDING) {
@@ -131,7 +135,7 @@ const App: React.FC = () => {
         currentView={activeView}
         setView={setActiveView}
         isEditMode={isEditMode}
-        toggleEditMode={() => setIsEditMode(!isEditMode)}
+        toggleEditMode={toggleEditMode}
         session={session}
         onLogout={refreshSession}
       />

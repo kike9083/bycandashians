@@ -1,5 +1,28 @@
+# Dependencias y salidas de build
 node_modules
 dist
 dist-ssr
-*.local
+dist*.zip
+tradición*.zip
+
+# Secretos: nunca deben entrar al contexto de build
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Material privado de clientas y dumps de base de datos
+Cotizacion_*.pdf
+supabase_*.sql
+gallery_rows.sql
+
+# Trabajo interno del repo (no hace falta para construir la imagen)
 .git
+.github
+odd
+design
+.vscode
+.idea
+*.log
+*.local
