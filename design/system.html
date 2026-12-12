@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Más que Polleras — sistema de diseño</title>
+<style>
+  :root{
+    --primary:#F2E3C6; --gold:#F2E3C6; --gold-light:#FFF8E7; --cream:#FFF8E7;
+    --ivory:#FAF8F2; --bg-light:#FAF8F2; --gray-accent:#4A554C;
+    --bg-dark:#4F6352; --card-dark:#3B4A3D; --darkest:#29332A; --olive:#4A554C;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:ui-serif,Georgia,Cambria,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg-dark);color:var(--ivory);font-family:var(--sans);line-height:1.55}
+  .wrap{width:1440px;margin:0 auto;padding:64px 72px 96px}
+  header{border-bottom:1px solid rgba(242,227,198,.35);padding-bottom:28px;margin-bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  h1{font-family:var(--serif);font-size:64px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+  h1 em{font-style:italic;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  header p{margin:0;max-width:38ch;color:rgba(250,248,242,.72);font-size:15px}
+  h2{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 20px;font-weight:600}
+  section{margin-bottom:56px}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .sw{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:var(--card-dark)}
+  .sw .chip{height:88px}
+  .sw .meta{padding:10px 12px 12px;font-size:11px;letter-spacing:.02em}
+  .sw .meta b{display:block;font-size:12px;font-weight:600;margin-bottom:2px}
+  .sw .meta code{color:rgba(250,248,242,.6);font-size:10px}
+  .type{display:grid;grid-template-columns:220px 1fr;gap:12px 28px;align-items:baseline}
+  .type .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,242,.55)}
+  .t-display{font-family:var(--serif);font-weight:700;font-size:56px;line-height:1.03;letter-spacing:-.02em;margin:0}
+  .t-h2{font-family:var(--sans);font-weight:600;font-size:32px;margin:0}
+  .t-h3{font-family:var(--sans);font-weight:600;font-size:20px;margin:0}
+  .t-body{font-family:var(--sans);font-size:16px;margin:0;color:rgba(250,248,242,.85);max-width:60ch}
+  .t-caption{font-family:var(--sans);font-size:13px;margin:0;color:rgba(250,248,242,.6)}
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .radii{display:flex;gap:18px}
+  .radii div{width:104px;height:72px;border:1px solid rgba(242,227,198,.5);background:rgba(242,227,198,.08);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold)}
+  .btn{font-family:var(--sans);font-size:14px;font-weight:600;border-radius:9999px;padding:14px 28px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--gold);color:var(--darkest)}
+  .btn-secondary{background:transparent;color:var(--gold);border-color:var(--gold)}
+  .btn:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+  .card{background:var(--card-dark);border-radius:2rem;padding:28px;border:1px solid rgba(255,255,255,.07);max-width:420px}
+  .card h3{margin:0 0 8px;font-size:20px;font-family:var(--sans)}
+  .card p{margin:0;font-size:14px;color:rgba(250,248,242,.72)}
+  .on-light{background:var(--ivory);border-radius:2rem;padding:28px;color:var(--gray-accent);border:1px solid rgba(41,51,42,.1)}
+  .on-light h3{margin:0 0 8px;font-size:20px;color:var(--darkest)}
+  .on-light p{margin:0;font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer{border-top:1px solid rgba(242,227,198,.2);padding-top:20px;font-size:12px;color:rgba(250,248,242,.5)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Más que <em>Polleras</em></h1>
+      <p style="margin-top:14px">Sistema de diseño — tokens sincronizados desde <code>tailwind.config.js</code> e <code>index.css</code>.</p>
+    </div>
+    <p>Panamá · alquiler de polleras, atavío, maquillaje y presentaciones folklóricas</p>
+  </header>
+
+  <section aria-labelledby="c">
+    <h2 id="c">Color</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F2E3C6"></div><div class="meta"><b>primary / gold</b><code>#F2E3C6</code></div></div>
+      <div class="sw"><div class="chip" style="background:#FFF8E7"></div><div class="meta"><b>gold-light / cream</b><code>#FFF8E7</code></div></div>
+      <div class="sw"><div class="chip" style="background:#FAF8F2"></div><div class="meta"><b>ivory</b><code>#FAF8F2</code></div></div>
+      <div class="sw"><div class="chip" style="background:#4A554C"></div><div class="meta"><b>olive / gray-accent</b><code>#4A554C</code></div></div>
+      <div class="sw"><div class="chip" style="background:#3B4A3D"></div><div class="meta"><b>card-dark</b><code>#3B4A3D</code></div></div>
+      <div class="sw"><div class="chip" style="background:#29332A"></div><div class="meta"><b>darkest</b><code>#29332A</code></div></div>
+      <div class="sw"><div class="chip" style="background:#4F6352"></div><div class="meta"><b>background-dark</b><code>#4F6352</code></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t">
+    <h2 id="t">Tipografía</h2>
+    <div class="type">
+      <span class="label">Display · serif</span><p class="t-display">La pollera de gala santeña</p>
+      <span class="label">Título de sección</span><p class="t-h2">Servicios de atavío completo</p>
+      <span class="label">Título de tarjeta</span><p class="t-h3">Pollera montuna santeña</p>
+      <span class="label">Cuerpo</span><p class="t-body">Alquiler de pollera, atavío, maquillaje y bailes folklóricos en Panamá. Reservá con anticipación para reinas de carnaval, desfiles del 4 de noviembre y quinceaños.</p>
+      <span class="label">Caption</span><p class="t-caption">Tembleques, peinetas y zarcillos incluidos en el atavío.</p>
+    </div>
+    <p class="t-caption" style="margin-top:18px">Spline Sans y Playfair Display se sustituyen por pilas del sistema en este tablero sin red.</p>
+  </section>
+
+  <section aria-labelledby="r">
+    <h2 id="r">Radio</h2>
+    <div class="radii">
+      <div style="border-radius:32px">rounded-lg · 2rem</div>
+      <div style="border-radius:48px">rounded-xl · 3rem</div>
+      <div style="border-radius:9999px">rounded-full</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k">
+    <h2 id="k">Componentes</h2>
+    <div class="grid2">
+      <div>
+        <div class="row" style="margin-bottom:22px">
+          <button class="btn btn-primary">Cotizar por WhatsApp</button>
+          <button class="btn btn-secondary">Ver catálogo</button>
+        </div>
+        <div class="card">
+          <h3>Pollera veraguense sombreada</h3>
+          <p>Disponible para alquiler · incluye atavío y ajuste. Reserva mínima de 15 días.</p>
+        </div>
+      </div>
+      <div class="on-light">
+        <h3>Sección clara</h3>
+        <p>Fondo ivory con texto olive. Se usa para historia, catálogo y bloques de lectura larga; los filetes dorados separan sin agregar ruido.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Tokens: 12 colores · 3 familias tipográficas · 3 radios · animaciones fade-in, fade-in-up, float.</footer>
+</main>
+</body>
+</html>

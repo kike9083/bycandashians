@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { account } from '../services/appwriteClient';
+import { account, isAdmin, signOut } from '../services/appwriteClient';
 import { View } from '../types';
 import { Lock, Loader2, AlertCircle } from 'lucide-react';
 
@@ -21,12 +21,20 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ setView, onLogin }) => {
 
     try {
       await account.createEmailPasswordSession(email, password);
-      onLogin();
 
-      // Successful login
+      // Tener cuenta no alcanza: sólo un admin administra el sitio.
+      const user = await account.get();
+      if (!isAdmin(user)) {
+        await signOut();
+        setError('Esta cuenta no tiene permisos de administración.');
+        return;
+      }
+
+      onLogin();
       setView(View.HOME);
-    } catch (err: any) {
-      setError(err.message || 'Error al iniciar sesión');
+    } catch {
+      // Mensaje genérico a propósito: no revelamos si el email existe.
+      setError('Email o contraseña incorrectos.');
     } finally {
       setLoading(false);
     }

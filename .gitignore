@@ -12,6 +12,20 @@ dist
 dist-ssr
 *.local
 
+# Secretos (un .env nunca se versiona; ver .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Artefactos de build y material privado de clientas
+dist*.zip
+tradición*.zip
+Cotizacion_*.pdf
+supabase_*.sql
+gallery_rows.sql
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
