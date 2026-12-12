@@ -37,3 +37,14 @@ L4 — Diseño entregado: `design/renovacion-2026/` con 3 direcciones (01 artesa
 L5 — Preproducción en servicio: `preprod/mas_que_polleras_preprod` (Easypanel), repo `kike9083/bycandashians`, ref `preprod`, build Dockerfile, dominio `preprod-mas-que-polleras-preprod.fjueze.easypanel.host`. Verificado: 200 OK y headers de seguridad presentes en la respuesta.
 
 L6 — Revisión nativa del commit de seguridad: lineage `review-061adbddfc0a86d2`, tier high, lentes risk/resilience/readability. Aprobada tras una corrección acotada: el gate de admin aceptaba `prefs.role` (auto-servicio, spoofeable) y ahora depende sólo del label `admin` que asigna el servidor. Autoridad quemada; entrega sigue política normal del repo.
+
+L7 — Verificación de permisos de Appwrite contra el servidor real (sin credenciales, sólo peticiones anónimas):
+
+| Collection | Lectura anónima | Escritura anónima |
+| --- | --- | --- |
+| `leads` | 401 (cerrada) | HTTP 400 en el probe → **creación abierta** (formulario de contacto, sin límite de tasa) |
+| `services` | 200 | HTTP 400 en el probe → **creación abierta** |
+| `site_content` | 200 | HTTP 400 en el probe → **creación abierta** |
+| `gallery` | 200 | HTTP 400 en el probe → **creación abierta** |
+
+Un 400 en el probe significa que la petición pasó la capa de autorización y falló la validación del documento: cualquier persona con `curl` puede insertar documentos en las tres collections de contenido. No se escribió nada (todas fueron rechazadas por validación). Lectura pública de contenido es intencional; escritura no. Corrección pendiente en la consola (o con una API key de Appwrite): `create` sólo para `label:admin`, y en `leads` dejar `create` público con límite de tasa y validación.
