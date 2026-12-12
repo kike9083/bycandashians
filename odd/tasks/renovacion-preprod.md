@@ -38,13 +38,23 @@ L5 — Preproducción en servicio: `preprod/mas_que_polleras_preprod` (Easypanel
 
 L6 — Revisión nativa del commit de seguridad: lineage `review-061adbddfc0a86d2`, tier high, lentes risk/resilience/readability. Aprobada tras una corrección acotada: el gate de admin aceptaba `prefs.role` (auto-servicio, spoofeable) y ahora depende sólo del label `admin` que asigna el servidor. Autoridad quemada; entrega sigue política normal del repo.
 
-L7 — Verificación de permisos de Appwrite contra el servidor real (sin credenciales, sólo peticiones anónimas):
+L7 — Permisos de Appwrite: estado real leído con la API (project `6ab8ce90001e6bf86e8a`, base `polleras`) antes de tocar nada:
 
-| Collection | Lectura anónima | Escritura anónima |
+| Collection | Permisos previos | Riesgo real |
 | --- | --- | --- |
-| `leads` | 401 (cerrada) | HTTP 400 en el probe → **creación abierta** (formulario de contacto, sin límite de tasa) |
-| `services` | 200 | HTTP 400 en el probe → **creación abierta** |
-| `site_content` | 200 | HTTP 400 en el probe → **creación abierta** |
-| `gallery` | 200 | HTTP 400 en el probe → **creación abierta** |
+| `leads` | `create("any")`, `read/update/delete("users")` | **cualquier cuenta registrada leía toda la PII de clientas** |
+| `services`, `site_content`, `gallery`, `products` | `read("any")`, `create/update/delete("users")` | cualquier cuenta registrada podía editar el contenido público |
+| `app_settings` | `read/update("users")` | el contador de cotizaciones, escribible por cualquier cuenta |
+| `products` | (no usado por el código: `Catalog.tsx` cambió a otra collection) | colección muerta |
 
-Un 400 en el probe significa que la petición pasó la capa de autorización y falló la validación del documento: cualquier persona con `curl` puede insertar documentos en las tres collections de contenido. No se escribió nada (todas fueron rechazadas por validación). Lectura pública de contenido es intencional; escritura no. Corrección pendiente en la consola (o con una API key de Appwrite): `create` sólo para `label:admin`, y en `leads` dejar `create` público con límite de tasa y validación.
+L8 — Corrección de un hallazgo propio: en la primera pasada (L7 original) interpreté un `POST` anónimo con `HTTP 400` como "pasó autorización y falló validación", y de ahí concluí que cualquiera con `curl` podía insertar documentos. **Era falso.** Appwrite 1.8 valida la forma del payload antes de autorizar (`document_missing_data`), así que un 400 no dice nada sobre permisos. Verificado con sesión real: un usuario sin label `admin` recibe `401 user_unauthorized` al crear contenido, y el 400 aparecía igual con payload válido por faltar el envoltorio `data`. La única exposición anónima real era de lectura, y sólo para cuentas registradas.
+
+L9 — Medidas aplicadas el 2026-12-11 con la API de Appwrite (autorizadas por el usuario), en este orden para no dejar a nadie sin edición: (1) label `admin` a las dos cuentas existentes (`fcsiglo21@gmail.com`, `saidy25@masquepolleras.com`); (2) permisos de las seis collections. Estado final verificado por la API:
+
+| Collection | Permisos |
+| --- | --- |
+| `services`, `site_content`, `gallery`, `products` | `read("any")` + `create/update/delete("label:admin")` |
+| `leads` | `create("any")` + `read/update/delete("label:admin")` |
+| `app_settings` | `read/create/update/delete("label:admin")` |
+
+Verificación end to end con una cuenta de prueba (creada y borrada por la API): sesión sin label `admin` → `GET leads` 401, `GET app_settings` 401, `GET services` 200 (lectura pública intacta), `CREATE services` 401 `user_unauthorized`. Lectura pública de contenido sigue devolviendo 5 services, 10 site_content, 19 gallery y 13 products. Las dos cuentas de prueba se borraron; el contenido no se tocó.
